@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> SWEET TREAT's BAKERY</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+
+/* Animated Bakery Background */
+background-image:url("https://images.unsplash.com/photo-1509440159596-0249088772ff");
+background-size:cover;
+background-position:center;
+height:100vh;
+
+animation:zoom 15s infinite alternate;
+}
+
+@keyframes zoom{
+from{background-size:100%;}
+to{background-size:110%;}
+}
+
+.overlay{
+background:rgba(0,0,0,0.6);
+height:100vh;
+padding:30px;
+color:white;
+}
+
+h1{
+color: #ffb77086;
+font-size: 40px;
+font-family: Georgia;
+text-align: center;
+text-shadow: 2px 2px 5px black;
+}
+
+.form{
+text-align:center;
+margin-bottom:30px;
+}
+
+input{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#ffd00039;
+color:#ffffff;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#dd00ff;
+}
+
+/* Bakery Item Cards */
+#itemContainer{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:10px;
+width:200px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.price{
+font-size:18px;
+margin:10px 0;
+color:#ffd166;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>SWEET TREAT's BAKERY  </h1>
+
+<div class="form">
+
+<input type="text" id="itemName" placeholder="Bakery Item">
+<input type="number" id="itemPrice" placeholder="Price">
+
+<button onclick="addItem()">Add Item</button>
+
+</div>
+
+<div id="itemContainer"></div>
+
+</div>
+
+<script>
+
+let bakeryItems=[];
+
+function displayItems(){
+
+let container=document.getElementById("itemContainer");
+container.innerHTML="";
+
+bakeryItems.forEach((item,index)=>{
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h3>🍩 ${item.name}</h3>
+
+<div class="price">₹ ${item.price}</div>
+
+<button onclick="editItem(${index})">Edit</button>
+<button onclick="deleteItem(${index})">Delete</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function addItem(){
+
+let name=document.getElementById("itemName").value;
+let price=document.getElementById("itemPrice").value;
+
+if(name=="" || price==""){
+alert("Enter item details");
+return;
+}
+
+bakeryItems.push({name,price});
+
+displayItems();
+
+document.getElementById("itemName").value="";
+document.getElementById("itemPrice").value="";
+
+}
+
+function deleteItem(index){
+
+bakeryItems.splice(index,1);
+
+displayItems();
+
+}
+
+function editItem(index){
+
+let newName=prompt("Edit item name",bakeryItems[index].name);
+let newPrice=prompt("Edit price",bakeryItems[index].price);
+
+bakeryItems[index].name=newName;
+bakeryItems[index].price=newPrice;
+
+displayItems();
+
+}
+
+</script>
+
+</body>
+</html>
